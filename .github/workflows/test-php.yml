@@ -1,7 +1,9 @@
 name: Test PHP
 
 
-on: [pull_request]
+on:
+  push:
+    branches: ["**"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
